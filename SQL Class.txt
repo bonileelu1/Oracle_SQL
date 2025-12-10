@@ -1,0 +1,387 @@
+SQL
+	DDL -
+	DML - insert, delete, update,  SELECT
+	DCL
+	TCL
+
+
+Select --> Fetch record(s) from table(s)
+
+		Resultant Table ---> Records
+			             Manipulated Records
+
+
+Select  Proj_Col from Table_name [Proj_Row]
+
+
+Proj_Column
+-------------
+		1) Physical Col
+		2) Manipulated Col
+
+	
+		* 			ALL
+		attribute/field name    Specific col	
+
+		alias			alter name for attrbute , derived col
+
+		literal value	        string, date, number	
+		
+		Expression 		Arthmetic, String-||	
+
+		function		library of DB(Product specfic)
+
+		formula			combination of exp, function , nest function
+
+		subquery
+
+		Distinct		
+
+Proj_Of_Row
+-------------
+
+	Where Clause
+			Filter records 
+
+	Where Exp
+		Relational Exp
+		Logical Exp
+
+	1) column_name Oper Value(s)
+	2) Exp/fun oper value(s)
+	3) col_name oper (subquery)
+		
+
+Relational Operator
+---------------------
+			>
+			<
+			>=
+			<=	Number, Date (One Value)
+			=	number,date, string (One Value)
+			<> or != number,date, string (One Value)
+			in   number,date, string (many Value)
+			between start_val  and End_Val  (two value)
+			like  % _  (string and date -one value)
+			is    NULL one value
+			--
+			--
+
+Logical Operator
+			AND,Or
+			Not 
+
+			is Not , not like, not in
+		
+
+
+
+
+
+Function
+	Library of DB Product(Product Specfic)
+
+	What ?
+	No of Input
+	Input data type
+	Return data type
+Function Type
+
+	1)Single Row function/scalar Function
+	2)Group /Aggregate function
+	3) Windows/Analytical Function
+
+
+Single Row function
+		Character function
+		date function
+		number function
+		General function
+		Conditional function
+		Conversional function
+
+
+Group /Aggregate function
+			
+		sum,avg,count, min,max
+		
+
+
+Group by Clause
+		Record are group based on categorial value and then aggreation is done on to top
+		Creating Manipulated record
+
+Having clause
+		Subclause of Group by clause
+		Filter the manipulated record
+
+		
+==============================================================a
+select * from employees;
+
+select employee_id, first_name, job_id, salary
+    from employees;
+    
+    
+select employee_id, first_name as  emp_name, job_id, salary
+    from employees;
+    
+select employee_id, first_name as  emp_name, job_id, salary, '15%hike' as Sal_Hike
+    from employees;
+    
+select employee_id, first_name, job_id, salary, salary*.15+salary as New_Sal
+    from employees;
+    
+    
+select employee_id, first_name||last_name as Emp_name , job_id
+    from employees;
+    
+select employee_id, 'Mr/Mrs.'||first_name ||' '|| last_name as Emp_name , job_id
+    from employees;
+    
+    
+select employee_id, upper(first_name) as Emp_name , job_id
+    from employees;
+
+    
+select employee_id, sysdate from employees;
+
+select sysdate  from dual;
+
+select sysdate+365  from dual;
+
+select employee_id, first_name, hire_date, job_id,
+        sysdate-hire_date as Emp_exp
+    from employees;
+    
+select employee_id, first_name, hire_date, job_id,
+        (sysdate-hire_date)/365 as Emp_exp
+    from employees;
+    
+   select round(3432.4567,2) from dual; 
+    
+select employee_id, first_name, hire_date, job_id,
+        round((sysdate-hire_date)/365,0) as Emp_exp
+    from employees;
+    
+select employee_id, first_name, hire_date, job_id,
+        concat(round((sysdate-hire_date)/365,0),' Yrs') as Emp_exp
+    from employees;
+
+
+select distinct department_id, job_id from employees order by department_id;
+
+
+select employee_id, first_name, job_id, salary
+    from employees
+    where salary > 10000;
+    
+select employee_id, first_name, hire_date
+    from employees
+    where hire_date >'31-12-06';
+    
+    
+select employee_id, first_name, hire_date
+    from employees
+    where first_name >'S'
+    Order by first_name;
+    
+select employee_id, first_name, job_id,email
+    from employees
+    where job_id ='IT_PROG';
+    
+select employee_id, first_name, job_id,email
+    from employees
+    where job_id != 'IT_PROG';
+    
+select employee_id, first_name, job_id, salary, commission_pct
+    from employees
+    where salary =10000;
+    
+select employee_id, first_name, job_id, salary, commission_pct
+    from employees
+    where job_id in ('IT_PROG','SA_REP','SA_MAN');
+    
+select employee_id, first_name, job_id, hire_date
+    from employees
+    where hire_date between '01-01-05' and '31-12-06';
+    
+select employee_id, first_name, job_id, salary
+    from employees
+    where salary between 10001 and 14999;
+    
+select employee_id, first_name, job_id, salary
+    from employees
+    where job_id like '%MAN';
+    
+select employee_id, first_name, job_id, salary, hire_date
+    from employees
+    where hire_date like '%-12-%';
+    
+select employee_id, first_name, job_id, salary, hire_date
+    from employees
+    where first_name like 'J%';
+    
+select employee_id, first_name, job_id, salary, hire_date
+    from employees
+    where first_name like 'J____';
+    
+select employee_id, first_name, phone_number
+    from employees
+    where phone_number like '%.%.____';
+    
+select employee_id , first_name,salary, commission_pct
+    from employees
+    where commission_pct is NULL;
+
+select employee_id, first_name, salary, department_id
+    from employees
+    where department_id in (30,50,80);
+    
+
+    
+select employee_id, first_name, salary, department_id
+    from employees
+    where department_id not in (30,50,80);
+    
+select employee_id , first_name,salary, commission_pct
+    from employees
+    where commission_pct is not NULL;
+    
+select employee_id, first_name, job_id, salary
+    from employees
+    where job_id not like '%MAN';
+    
+    
+select employee_id, first_name, salary, department_id
+    from employees
+    where salary <10000 and department_id in(30,50,80);	
+
+select employee_id, first_name, job_id, salary, department_id
+    from employees 
+    where salary >15000 or department_id =80;
+    
+select employee_id, first_name,job_id, salary, department_id
+    from employees
+    where (salary >10000 or job_id like '%CLERK' )and department_id in(30,50,80);
+    
+    
+select employee_id, first_name, job_id, hire_date,salary,manager_id
+    from employees
+    where (hire_date <'01-01-06' or salary >10000)and manager_id in(100,108,114);
+    
+    
+select employee_id, first_name, job_id, hire_date,salary,manager_id
+    from employees
+    where manager_id in(100,108,114) and(hire_date <'01-01-06' or salary >10000);
+    
+select employee_id, first_name, job_id, salary, salary*.15+salary as New_Sal
+        from employees
+        where (salary*.15+salary)>15000;
+        
+select employee_id, first_name, job_id, salary
+    from employees
+    where job_id like 'IT%' or job_id like 'FI%' or job_id like 'SA%'; 
+    
+    select job_id, substr(job_id,1,2) from employees;
+    
+select employee_id, first_name, job_id, salary
+    from employees
+    where substr(job_id,1,2) in ('IT','FI','SA');
+    
+    
+select employee_id, first_name,job_id, hire_date
+    from employees
+    where to_char(hire_date,'YYYY') in (2003,2005,2007);
+    
+select employee_id, first_name, job_id, salary, commission_pct, salary*commission_pct+salary as tot_sal
+        from employees;
+select nvl(NULL,'HelloWorld') from dual;
+select nvl2('test', 'not Null','Null VAlue') from dual;
+select nvl2(NULL, 'not Null','Null VAlue') from dual;
+
+select employee_id, first_name, job_id, salary, commission_pct, salary*nvl(commission_pct,0)+salary as tot_sal
+        from employees;
+    
+select employee_id, first_name, job_id, salary, commission_pct,  nvl(salary*commission_pct+salary,salary) as tot_sal
+        from employees;
+        
+select employee_id, first_name, job_id, salary, commission_pct, 
+        nvl2(commission_pct, 'Salary+Comm', 'Salaried') as Sal_type
+    from employees;
+    
+select employee_id , first_name, job_id, salary,'15% hike ' as Sal_Hike
+    from employees;
+    
+    
+select employee_id , first_name, job_id, salary,
+    CASE JOB_ID WHEN 'IT_PROG' then '25% Hike'
+                when 'SA_REP' then '20% Hike'
+                When 'SA_MAN' then '18% Hike'
+                else
+                    '15% Hike' end as Sal_Hike
+    from employees;
+    
+select sum(salary) as Tot_sal from employees;
+
+select employee_id, sum(salary) as Tot_sal from employees; XXXXXXXXXXX
+
+select sum(salary) as Tot_sal   
+    from employees 
+    where job_id='IT_PROG';
+    
+    select sum(salary) as tot_sal
+        from employees
+        where job_id in('IT_PROG','SA_REP','SA_MAN');
+        
+    select job_id, sum(salary) as tot_sal
+        from employees
+        group by job_id;
+        
+        
+    select department_id,count(employee_id) as No_emp
+        from employees
+        where department_id in (30,40,50,60,70)
+        group by department_id
+        order by No_emp asc;
+        
+    select to_char(hire_date,'YYYY') as Yrs, count(employee_id) as No_Emp
+        from employees 
+        group by to_char(hire_date,'YYYY')
+        order by Yrs asc;
+        
+    select department_id, job_id, round(avg(salary),0) as Avg_sal
+        from employees
+        group by department_id, job_id
+        order by department_id;
+        
+     
+        
+    select department_id, count(employee_id) as No_emp
+        from employees
+        group by department_id
+        order by No_emp;
+        
+        
+      select department_id, count(employee_id) as No_emp
+        from employees   
+        group by department_id 
+            having count(employee_id) >=5
+        order by department_id asc;
+        
+        
+        select job_id, count(employee_id) as NO_emp
+            from employees 
+            where hire_date >'31-12-03'
+            group by job_id
+                having count(employee_id)>2
+            order by no_emp asc;
+            
+            
+            
+    select job_id, sum(salary)
+    from 
+        employees
+    where job_id='IT_PROG'
+    group by job_id;
+        
